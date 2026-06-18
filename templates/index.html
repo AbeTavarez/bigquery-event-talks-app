@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Explorer</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <i class="fa-solid fa-square-poll-vertical logo-icon"></i>
+                <div class="logo-text">
+                    <h1>BigQuery</h1>
+                    <span>Release Explorer</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="refresh-btn" class="btn btn-primary" title="Refresh Release Notes">
+                    <i class="fa-solid fa-rotate-right btn-icon"></i>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="app-main">
+            <!-- Sidebar / Control Panel -->
+            <section class="control-panel">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search release notes...">
+                </div>
+
+                <div class="filter-group-title">Filter by Category</div>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="fa-solid fa-list"></i> All Updates
+                    </button>
+                    <button class="filter-btn" data-filter="feature">
+                        <i class="fa-solid fa-circle-plus text-feature"></i> Features
+                    </button>
+                    <button class="filter-btn" data-filter="announcement">
+                        <i class="fa-solid fa-bullhorn text-announcement"></i> Announcements
+                    </button>
+                    <button class="filter-btn" data-filter="issue">
+                        <i class="fa-solid fa-circle-exclamation text-issue"></i> Issues
+                    </button>
+                    <button class="filter-btn" data-filter="deprecation">
+                        <i class="fa-solid fa-circle-minus text-deprecation"></i> Deprecations
+                    </button>
+                </div>
+
+                <div class="stats-panel">
+                    <div class="stat-card">
+                        <span id="stat-count" class="stat-value">0</span>
+                        <span class="stat-label">Matching Updates</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feed Content -->
+            <section class="feed-section">
+                <div id="loader" class="loader-container">
+                    <div class="spinner"></div>
+                    <p>Fetching BigQuery Release Notes...</p>
+                </div>
+
+                <div id="error-message" class="error-container hidden">
+                    <i class="fa-solid fa-circle-xmark error-icon"></i>
+                    <h3>Failed to load release notes</h3>
+                    <p id="error-text">Unknown error</p>
+                    <button id="retry-btn" class="btn btn-secondary">Try Again</button>
+                </div>
+
+                <div id="feed-container" class="feed-container hidden">
+                    <!-- Cards will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Detail / Share Pane -->
+            <section id="share-pane" class="share-pane">
+                <div class="share-pane-placeholder" id="share-placeholder">
+                    <i class="fa-brands fa-twitter twitter-bg-icon"></i>
+                    <h3>Select an Update</h3>
+                    <p>Click on any release note card to view details and draft a tweet.</p>
+                </div>
+
+                <div class="share-pane-content hidden" id="share-content">
+                    <div class="pane-header">
+                        <span id="share-badge" class="badge">Feature</span>
+                        <span id="share-date" class="pane-date">June 17, 2026</span>
+                    </div>
+                    
+                    <h2 id="share-title" class="pane-title">Update Title</h2>
+                    
+                    <div id="share-body" class="pane-body">
+                        <!-- Full HTML of update will go here -->
+                    </div>
+
+                    <div class="twitter-composer">
+                        <div class="composer-header">
+                            <i class="fa-brands fa-x-twitter"></i>
+                            <span>Compose Tweet</span>
+                        </div>
+                        <div class="composer-body">
+                            <textarea id="tweet-textarea" rows="5" placeholder="What's happening?"></textarea>
+                        </div>
+                        <div class="composer-footer">
+                            <div class="char-counter">
+                                <span id="char-count">0</span>/280
+                            </div>
+                            <button id="tweet-btn" class="btn btn-twitter">
+                                <i class="fa-brands fa-x-twitter"></i>
+                                <span>Tweet This</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
